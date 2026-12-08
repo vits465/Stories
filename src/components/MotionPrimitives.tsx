@@ -69,7 +69,7 @@ export function Reveal({
     <motion.div
       initial={initialOffset}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0.06 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.34, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
@@ -89,7 +89,7 @@ export function StaggerGrid({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.05 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {

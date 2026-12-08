@@ -167,7 +167,7 @@ export function PreOrderDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 32 }}
-            className="relative z-10 w-full max-w-md bg-stories-cream h-full shadow-2xl flex flex-col border-l border-stories-clay"
+            className="relative z-10 w-full max-w-md bg-stories-cream h-dvh sm:h-full shadow-2xl flex flex-col border-l border-stories-clay"
           >
             {/* Header */}
             <div className="px-5 py-4 bg-white border-b border-stories-clay/80 flex items-center justify-between">
@@ -222,7 +222,9 @@ export function PreOrderDrawer() {
                       <span className="text-[10px] uppercase tracking-wider text-stories-muted block">
                         Guest
                       </span>
-                      <span className="font-bold text-stories-ink">{activeTicket.customerName}</span>
+                      <span className="font-bold text-stories-ink break-words block">
+                        {activeTicket.customerName}
+                      </span>
                     </div>
                     <div>
                       <span className="text-[10px] uppercase tracking-wider text-stories-muted block">

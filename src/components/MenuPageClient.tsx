@@ -169,56 +169,39 @@ export function MenuPageClient() {
         </div>
       )}
 
-      {/* Sticky Filter & Search Toolbar */}
-      <div className="sticky top-16 z-30 bg-stories-cream/[0.98] py-4 border-b border-stories-clay/60 -mx-4 px-4 sm:mx-0 sm:px-0">
-        {/* Top Row: Menu Book Switch (Full / Coffee Menu / Food Menu) */}
-        <div className="flex flex-wrap items-center gap-2 pb-2.5">
-          {MENU_BOOK_TABS.map((b) => {
-            const active = activeBook === b.id;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => handleBookSwitch(b.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition-colors ${
-                  active
-                    ? "bg-stories-ink text-white shadow-sm"
-                    : "bg-stories-sand text-stories-ink hover:bg-stories-clay"
-                }`}
-              >
-                {b.id === "coffee" && <Coffee className="w-3.5 h-3.5 text-stories-amber" />}
-                {b.id === "food" && (
-                  <UtensilsCrossed className="w-3.5 h-3.5 text-stories-amber" />
-                )}
-                {b.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-          {visibleCategoryTabs.map((tab) => {
-            const active = activeCategory === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveCategory(tab.id)}
-                className={`shrink-0 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider transition-colors duration-150 ${
-                  active
-                    ? "bg-stories-red text-white shadow-sm"
-                    : "text-stories-ink bg-white border border-stories-clay hover:bg-stories-sand"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+      {/* Non-sticky Menu Book, Search & Dietary Controls */}
+      <div className="pt-5 pb-3 border-b border-stories-clay/50 flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {MENU_BOOK_TABS.map((b) => {
+              const active = activeBook === b.id;
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => handleBookSwitch(b.id)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition-colors ${
+                    active
+                      ? "bg-stories-ink text-white shadow-sm"
+                      : "bg-stories-sand text-stories-ink hover:bg-stories-clay"
+                  }`}
+                >
+                  {b.id === "coffee" && <Coffee className="w-3.5 h-3.5 text-stories-amber" />}
+                  {b.id === "food" && (
+                    <UtensilsCrossed className="w-3.5 h-3.5 text-stories-amber" />
+                  )}
+                  {b.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[11px] font-mono text-stories-muted">
+            {filteredItems.length} items shown
+          </span>
         </div>
 
         {/* Search + Highlight/Dietary Filters */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="relative flex-1 max-w-md">
             <Search className="w-4 h-4 text-stories-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -244,7 +227,7 @@ export function MenuPageClient() {
             <button
               type="button"
               onClick={() => setBestSellerOnly((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
                 bestSellerOnly
                   ? "bg-stories-red text-white border-stories-red"
                   : "bg-white text-stories-ink border-stories-clay hover:bg-stories-sand"
@@ -257,7 +240,7 @@ export function MenuPageClient() {
             <button
               type="button"
               onClick={() => setRecommendedOnly((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
                 recommendedOnly
                   ? "bg-stories-amber text-stories-ink border-stories-amber"
                   : "bg-white text-stories-ink border-stories-clay hover:bg-stories-sand"
@@ -270,7 +253,7 @@ export function MenuPageClient() {
             <button
               type="button"
               onClick={() => setJainOnly((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-bold border transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
                 jainOnly
                   ? "bg-stories-jain text-white border-stories-jain"
                   : "bg-white text-stories-ink border-stories-clay hover:bg-stories-sand"
@@ -279,11 +262,30 @@ export function MenuPageClient() {
               <Leaf className="w-3.5 h-3.5" />
               Jain (J)
             </button>
-
-            <span className="text-[11px] font-mono text-stories-muted ml-1">
-              {filteredItems.length} items
-            </span>
           </div>
+        </div>
+      </div>
+
+      {/* Compact Sticky Category Tabs Bar (~52px mobile & desktop) */}
+      <div className="sticky top-16 z-30 bg-stories-cream/[0.98] py-2.5 border-b border-stories-clay/60 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          {visibleCategoryTabs.map((tab) => {
+            const active = activeCategory === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveCategory(tab.id)}
+                className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider transition-colors duration-150 ${
+                  active
+                    ? "bg-stories-red text-white shadow-sm"
+                    : "text-stories-ink bg-white border border-stories-clay hover:bg-stories-sand"
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -365,9 +367,9 @@ export function MenuPageClient() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              className="relative z-10 max-w-3xl w-full bg-stories-cream rounded-3xl overflow-hidden shadow-2xl border border-stories-clay p-4"
+              className="relative z-10 max-w-3xl w-full max-h-[90dvh] flex flex-col overflow-hidden bg-stories-cream rounded-3xl shadow-2xl border border-stories-clay p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
+              <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-3">
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -402,7 +404,7 @@ export function MenuPageClient() {
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="relative w-full h-[68vh] rounded-2xl overflow-hidden bg-stories-sand">
+              <div className="relative w-full h-[58dvh] sm:h-[68dvh] rounded-2xl overflow-hidden bg-stories-sand">
                 <Image
                   src={
                     printedTab === "coffee"

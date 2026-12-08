@@ -73,9 +73,9 @@ export function QuickOverlays() {
               initial={{ opacity: 0, y: -12, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.97 }}
-              className="relative z-10 w-full max-w-lg bg-stories-cream rounded-3xl border border-stories-clay shadow-2xl overflow-hidden"
+              className="relative z-10 w-full max-w-lg max-h-[82dvh] flex flex-col bg-stories-cream rounded-3xl border border-stories-clay shadow-2xl overflow-hidden"
             >
-              <div className="flex items-center gap-3 px-4 py-3.5 bg-white border-b border-stories-clay">
+              <div className="shrink-0 flex items-center gap-3 px-4 py-3.5 bg-white border-b border-stories-clay">
                 <Search className="w-4 h-4 text-stories-muted shrink-0" />
                 <input
                   type="text"
@@ -95,7 +95,7 @@ export function QuickOverlays() {
                 </button>
               </div>
 
-              <div className="max-h-96 overflow-y-auto p-3 flex flex-col gap-1.5">
+              <div className="flex-1 min-h-0 overflow-y-auto p-3 flex flex-col gap-1.5">
                 <span className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-stories-muted">
                   {query.trim() ? "Matching Dishes & Drinks" : "Popular at Stories"}
                 </span>
@@ -176,9 +176,9 @@ export function QuickOverlays() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="relative z-10 w-full max-w-md bg-stories-cream rounded-3xl border border-stories-clay shadow-2xl overflow-hidden"
+              className="relative z-10 w-full max-w-md max-h-[85dvh] flex flex-col bg-stories-cream rounded-3xl border border-stories-clay shadow-2xl overflow-hidden"
             >
-              <div className="px-5 py-4 bg-white border-b border-stories-clay flex items-center justify-between">
+              <div className="shrink-0 px-5 py-4 bg-white border-b border-stories-clay flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <ReceiptText className="w-4 h-4 text-stories-red" />
                   <h3 className="font-display text-lg font-extrabold uppercase text-stories-ink">
@@ -195,7 +195,7 @@ export function QuickOverlays() {
                 </button>
               </div>
 
-              <div className="max-h-[65vh] overflow-y-auto p-5 flex flex-col gap-3">
+              <div className="flex-1 min-h-0 overflow-y-auto p-5 flex flex-col gap-3">
                 {orders.length === 0 ? (
                   <div className="text-center py-10 flex flex-col items-center gap-3">
                     <p className="text-xs text-stories-muted">

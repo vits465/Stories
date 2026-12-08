@@ -128,7 +128,7 @@ export const MenuCard = memo(function MenuCard({
                 type="button"
                 onClick={(e) => stepPhoto(e, -1)}
                 aria-label={`Previous photo of ${item.name}`}
-                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stories-ink/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-stories-red transition-all shadow"
+                className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stories-ink/70 text-white flex items-center justify-center opacity-85 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 hover:bg-stories-red transition-all shadow"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -136,7 +136,7 @@ export const MenuCard = memo(function MenuCard({
                 type="button"
                 onClick={(e) => stepPhoto(e, 1)}
                 aria-label={`Next photo of ${item.name}`}
-                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stories-ink/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 hover:bg-stories-red transition-all shadow"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-stories-ink/70 text-white flex items-center justify-center opacity-85 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 hover:bg-stories-red transition-all shadow"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

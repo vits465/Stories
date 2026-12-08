@@ -102,10 +102,10 @@ export function CustomizeItemModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 12 }}
           transition={{ duration: 0.18 }}
-          className="relative z-10 w-full max-w-md bg-stories-cream rounded-3xl overflow-hidden shadow-2xl border border-stories-clay"
+          className="relative z-10 w-full max-w-md max-h-[90dvh] flex flex-col bg-stories-cream rounded-3xl overflow-hidden shadow-2xl border border-stories-clay"
         >
           {/* Main Hero Image */}
-          <div className="relative h-52 w-full bg-stories-sand">
+          <div className="relative h-40 sm:h-48 w-full shrink-0 bg-stories-sand">
             <Image
               src={photos[imgIdx]}
               alt={`${item.name} — view ${imgIdx + 1}`}
@@ -146,14 +146,14 @@ export function CustomizeItemModal({
 
           {/* 3-Photo Interactive Thumbnail Strip */}
           {photos.length > 1 && (
-            <div className="flex items-center gap-2 px-5 pt-3 bg-stories-cream">
+            <div className="shrink-0 flex items-center gap-2 px-5 pt-2.5 bg-stories-cream">
               {photos.map((src, idx) => (
                 <button
                   key={`${item.id}-modal-thumb-${src}-${idx}`}
                   type="button"
                   onClick={() => setImgIdx(idx)}
                   aria-label={`View photo ${idx + 1} of ${item.name}`}
-                  className={`relative flex-1 h-14 rounded-xl overflow-hidden border-2 transition-all ${
+                  className={`relative flex-1 h-12 rounded-xl overflow-hidden border-2 transition-all ${
                     imgIdx === idx
                       ? "border-stories-red shadow-sm scale-[1.02]"
                       : "border-stories-clay/60 opacity-75 hover:opacity-100"
@@ -171,7 +171,7 @@ export function CustomizeItemModal({
             </div>
           )}
 
-          <div className="p-5 flex flex-col gap-4 max-h-[58vh] overflow-y-auto">
+          <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 flex flex-col gap-3.5">
             <div>
               <div className="flex items-start justify-between gap-2">
                 <h3 className="font-display text-xl font-extrabold text-stories-ink">
@@ -307,38 +307,38 @@ export function CustomizeItemModal({
                 className="w-full rounded-xl border border-stories-clay bg-white px-3 py-2 text-xs text-stories-ink focus:outline-none focus:border-stories-red"
               />
             </div>
+          </div>
 
-            <div className="flex items-center gap-3 pt-1">
-              <div className="inline-flex items-center gap-3 rounded-full border border-stories-clay bg-white px-3 py-2">
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                  className="text-stories-ink hover:text-stories-red"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="text-sm font-bold tabular-nums min-w-[20px] text-center">
-                  {qty}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => q + 1)}
-                  aria-label="Increase quantity"
-                  className="text-stories-ink hover:text-stories-red"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
-
+          <div className="shrink-0 px-5 py-3.5 bg-white border-t border-stories-clay flex items-center gap-3">
+            <div className="inline-flex items-center gap-3 rounded-full border border-stories-clay bg-stories-cream px-3 py-2">
               <button
                 type="button"
-                onClick={handleAdd}
-                className="flex-1 py-3 px-4 rounded-full bg-stories-red hover:bg-stories-red-dark text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm"
+                onClick={() => setQty((q) => Math.max(1, q - 1))}
+                aria-label="Decrease quantity"
+                className="text-stories-ink hover:text-stories-red"
               >
-                Add to Pre-Order • {formatINR(total)}
+                <Minus className="w-4 h-4" />
+              </button>
+              <span className="text-sm font-bold tabular-nums min-w-[20px] text-center">
+                {qty}
+              </span>
+              <button
+                type="button"
+                onClick={() => setQty((q) => q + 1)}
+                aria-label="Increase quantity"
+                className="text-stories-ink hover:text-stories-red"
+              >
+                <Plus className="w-4 h-4" />
               </button>
             </div>
+
+            <button
+              type="button"
+              onClick={handleAdd}
+              className="flex-1 py-3 px-4 rounded-full bg-stories-red hover:bg-stories-red-dark text-white text-xs font-extrabold uppercase tracking-wider transition-colors shadow-sm"
+            >
+              Add to Pre-Order • {formatINR(total)}
+            </button>
           </div>
         </motion.div>
       </div>

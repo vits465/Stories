@@ -8,8 +8,6 @@ import { useState } from "react";
 import {
   Reveal,
   ScrollScaleReveal,
-  StaggerGrid,
-  StaggerItem,
 } from "@/components/MotionPrimitives";
 import { CAFE_INFO, CAFE_SPACES, GALLERY_PHOTOS, type GalleryPhoto } from "@/data/cafe";
 
@@ -138,29 +136,31 @@ export function OurStoryClient() {
             </div>
           </div>
 
-          <StaggerGrid className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div
+            key={filter}
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 animate-stories-page"
+          >
             {photos.map((photo) => (
-              <StaggerItem key={photo.id}>
-                <button
-                  type="button"
-                  onClick={() => setLightbox(photo)}
-                  className="group relative block w-full h-56 sm:h-64 rounded-2xl overflow-hidden bg-stories-sand border border-stories-clay/70 text-left"
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.title}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-stories-ink/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-                  <span className="absolute bottom-3 left-3 right-3 text-xs font-bold text-white leading-snug">
-                    {photo.title}
-                  </span>
-                </button>
-              </StaggerItem>
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => setLightbox(photo)}
+                className="group relative block w-full h-44 sm:h-64 rounded-2xl overflow-hidden bg-stories-sand border border-stories-clay/70 text-left"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.title}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-stories-ink/75 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
+                <span className="absolute bottom-3 left-3 right-3 text-xs font-bold text-white leading-snug">
+                  {photo.title}
+                </span>
+              </button>
             ))}
-          </StaggerGrid>
+          </div>
         </div>
       </section>
 
@@ -179,22 +179,22 @@ export function OurStoryClient() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.94 }}
-              className="relative z-10 max-w-2xl w-full bg-stories-cream rounded-3xl p-3 border border-stories-clay shadow-2xl"
+              className="relative z-10 max-w-2xl w-full max-h-[90dvh] flex flex-col overflow-hidden bg-stories-cream rounded-3xl p-3 border border-stories-clay shadow-2xl"
             >
-              <div className="flex items-center justify-between px-2 pb-2">
-                <span className="text-xs font-extrabold uppercase tracking-wider text-stories-ink">
+              <div className="shrink-0 flex items-center justify-between px-2 pb-2">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-stories-ink truncate pr-2">
                   {lightbox.title}
                 </span>
                 <button
                   type="button"
                   onClick={() => setLightbox(null)}
                   aria-label="Close photo"
-                  className="p-1.5 rounded-full bg-white border border-stories-clay text-stories-ink"
+                  className="p-1.5 rounded-full bg-white border border-stories-clay text-stories-ink shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="relative w-full h-[65vh] rounded-2xl overflow-hidden bg-stories-ink">
+              <div className="relative w-full h-[55dvh] sm:h-[68dvh] rounded-2xl overflow-hidden bg-stories-ink">
                 <Image
                   src={lightbox.src}
                   alt={lightbox.title}
