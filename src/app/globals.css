@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #fbf8f3;
+    color: #191412;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes stories-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes stories-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes stories-steam {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0.9;
+  }
+}
+
+@keyframes stories-page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-stories-marquee {
+  animation: stories-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-stories-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-stories-float {
+  animation: stories-float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-stories-steam {
+  animation: stories-steam 1.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-stories-page {
+  animation: stories-page-enter 0.16s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stories-marquee,
+  .animate-stories-float,
+  .animate-stories-steam,
+  .animate-stories-page {
+    animation: none !important;
+  }
+}
+
+/* Subtle warm paper scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3ece2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbbdaf;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9e8d7e;
+}
