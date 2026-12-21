@@ -1,9 +1,11 @@
 "use client";
 
+import { CafePageIntro } from "./CafePageIntro";
+
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { Coffee, Sparkles, X } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import {
   Reveal,
@@ -28,26 +30,15 @@ export function OurStoryClient() {
       : GALLERY_PHOTOS.filter((p) => p.category === filter);
 
   return (
-    <div className="flex flex-col">
-      {/* Editorial Story Intro */}
-      <section className="bg-gradient-to-b from-stories-glow via-stories-cream to-stories-cream border-b border-stories-clay/60 py-14 sm:py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center gap-4">
-          <Reveal>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-stories-clay text-[11px] font-mono font-bold uppercase tracking-widest text-stories-red mb-3">
-              <Coffee className="w-3.5 h-3.5 text-stories-amber" />
-              {CAFE_INFO.shortAddress}
-            </span>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight text-stories-ink leading-none">
-              Where Every Story{" "}
-              <span className="text-stories-red block sm:inline">Begins</span>
-            </h1>
-            <p className="text-sm sm:text-base text-stories-muted max-w-2xl mx-auto mt-4 leading-relaxed">
-              Hidden behind Iscon Mall beside Surat City Gymkhana, Stories Cafe turns a serene Piplod bungalow into a warm meeting house for manual-brew coffee lovers, late-evening pasta cravings, and unhurried conversations under the glowing moon wall.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
+    <div className="cafe-interior flex flex-col">
+      <CafePageIntro
+        title="Where Every Story Begins"
+        description="Inside a Piplod bungalow, espresso at the bar gives way to long conversations in the moon lounge. Explore the rooms that make Stories feel like home."
+        image="/images/interior/interior-typewriter-mural.jpg"
+        alt="The illustrated wall and seating inside Stories"
+      >
+        <a href="#cafe-gallery">Explore the gallery ↓</a>
+      </CafePageIntro>
       {/* Alternating Spaces Showcase */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 flex flex-col gap-16">
         {CAFE_SPACES.map((space, idx) => {
@@ -106,7 +97,7 @@ export function OurStoryClient() {
       </section>
 
       {/* Filterable Cafe Photo Gallery */}
-      <section className="bg-white border-t border-stories-clay/60 py-16">
+      <section id="cafe-gallery" className="bg-white border-t border-stories-clay/60 py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>

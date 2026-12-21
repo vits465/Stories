@@ -1,5 +1,7 @@
 "use client";
 
+import { CafePageIntro } from "./CafePageIntro";
+
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -17,7 +19,6 @@ import {
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { CustomizeItemModal } from "@/components/CustomizeItemModal";
 import { MenuCard } from "@/components/MenuCard";
-import { Reveal } from "@/components/MotionPrimitives";
 import {
   CATEGORY_TABS,
   MENU_BOOK_TABS,
@@ -124,32 +125,17 @@ export function MenuPageClient() {
   }, [filteredItems]);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <div className="cafe-interior max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       {/* Page Hero Header */}
-      <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-8 border-b border-stories-clay">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-widest text-stories-red mb-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-stories-amber" />
-            120 Complete Coffee &amp; Food Items • Pay at Counter
-          </span>
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-stories-ink">
-            Stories Menu
-          </h1>
-          <p className="text-sm text-stories-muted mt-2 max-w-2xl">
-            Every brew, Matcha, Ube Special, mocktail, appetizer, sandwich, wrap,{" "}
-            <span className="font-semibold text-stories-ink">9&quot; Neapolitan pizza</span>, pasta, rice bowl &amp; platter from our printed boards. Tap any card to view 3 photos and customize add-ons.
-          </p>
-        </div>
+      <CafePageIntro
+        title="Stories Menu"
+        description="Espresso and manual brews, sourdough toast, hand-stretched pizzas and more. Choose your favourites and pay at the counter."
+        image="/images/coffee-drinks/espresso-extraction.jpg"
+        alt="Espresso pouring at the Stories coffee bar"
+      >
+        <button type="button" onClick={() => setShowPrintedMenu(true)}><FileText size={16} /> View printed menu cards</button>
+      </CafePageIntro>
 
-        <button
-          type="button"
-          onClick={() => setShowPrintedMenu(true)}
-          className="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-stories-clay text-xs font-bold uppercase tracking-wider text-stories-ink hover:bg-stories-sand transition-colors shadow-sm"
-        >
-          <FileText className="w-4 h-4 text-stories-red" />
-          View Printed Menu Cards
-        </button>
-      </Reveal>
 
       {tableNumber && (
         <div className="mt-5 flex items-center justify-between gap-3 rounded-2xl bg-stories-glow border border-stories-amber/40 px-4 py-3 text-xs">

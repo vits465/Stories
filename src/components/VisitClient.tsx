@@ -1,5 +1,7 @@
 "use client";
 
+import { CafePageIntro } from "./CafePageIntro";
+
 import {
   CheckCircle2,
   Clock,
@@ -12,7 +14,6 @@ import {
   Users,
 } from "lucide-react";
 import { useState } from "react";
-import { Reveal } from "@/components/MotionPrimitives";
 import { CAFE_INFO } from "@/data/cafe";
 import { buildTableInquiryWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -54,18 +55,16 @@ export function VisitClient() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <Reveal className="mb-10">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-stories-red block mb-1.5">
-          Piplod, Surat
-        </span>
-        <h1 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-stories-ink">
-          Visit Stories Cafe
-        </h1>
-        <p className="text-sm text-stories-muted mt-2 max-w-2xl">
-          Located right behind Iscon Mall and beside Surat City Gymkhana. Drop in for a quiet manual brew, or send a quick table inquiry via WhatsApp.
-        </p>
-      </Reveal>
+    <div className="cafe-interior max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <CafePageIntro
+        title="Visit Stories Cafe"
+        description="Find us in Piplod, behind Iscon Mall and beside Surat City Gymkhana. Drop in for coffee or ask about a table."
+        image="/images/exterior/exterior-dusk-sign.jpg"
+        alt="Stories Café in Piplod at dusk"
+      >
+        <a href={CAFE_INFO.googleMapsCoordsUrl} target="_blank" rel="noreferrer">Get directions ↗</a>
+      </CafePageIntro>
+
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Map + Address + Timings */}

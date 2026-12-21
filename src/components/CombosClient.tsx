@@ -1,9 +1,10 @@
 "use client";
 
+import { CafePageIntro } from "./CafePageIntro";
+
 import Image from "next/image";
 import { Clock, Leaf, Minus, Plus, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { Reveal } from "@/components/MotionPrimitives";
 import { COMBO_DEALS, type ComboDeal } from "@/data/menu";
 import { formatINR } from "@/lib/whatsapp";
 import { usePreOrderStore } from "@/store/preorder-store";
@@ -180,18 +181,14 @@ function ComboCard({
 
 export function CombosClient() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-      <Reveal className="mb-10">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-stories-red block mb-1.5">
-          Curated Table Bundles
-        </span>
-        <h1 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight text-stories-ink">
-          Stories Pairings &amp; Combos
-        </h1>
-        <p className="text-sm text-stories-muted mt-2 max-w-2xl">
-          Handpicked coffee, cheesecake, pasta, and pizza pairings built for Piplod hangouts. Pre-order ahead and pay at the counter when you arrive.
-        </p>
-      </Reveal>
+    <div className="cafe-interior max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <CafePageIntro
+        title="Stories Pairings"
+        description="Coffee with cheesecake, pizza with an iced brew. Explore the pairings, choose a quantity and order ahead."
+        image="/images/food-desserts/biscoff-frappe-blueberry-cheesecake.jpg"
+        alt="A Biscoff frappe paired with blueberry cheesecake"
+      />
+
 
       <div className="flex flex-col gap-8">
         {COMBO_DEALS.map((combo, idx) => (

@@ -231,3 +231,43 @@
 .touch-hint {display:none}
 @media(pointer:coarse){.touch-hint{display:inline}.mouse-hint{display:none}}
 @media(prefers-reduced-motion:reduce){.pointer-hint{visibility:hidden}}
+main:has(.cafe-interior) {
+  background: radial-gradient(ellipse at 8% 0, #e3dbd0, transparent 40rem), #f6f2ea;
+}
+.cafe-page-intro {
+  width: 100%;
+  max-width: 1104px;
+  margin: 0 auto clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.cafe-interior > .cafe-page-intro:first-child:last-of-type {scroll-margin-top:5rem}
+.cafe-interior.flex > .cafe-page-intro {width:min(calc(100% - 3rem),1104px);margin-block:4rem 0}
+.cafe-page-intro h1, .cafe-interior section h2, .cafe-interior article h2 {
+  font-family:"Messy Handwritten",cursive;
+  text-transform:none;
+  letter-spacing:normal;
+  color:#2c180f;
+}
+.cafe-page-intro h1 {font-size:clamp(4.5rem,7.8vw,7.5rem);line-height:.97;font-weight:700}
+.cafe-page-intro p {max-width:32rem;color:#59493e;font-size:1.04rem;line-height:1.65;margin-top:1.25rem}
+.intro-photo {position:relative;aspect-ratio:1.9;border:8px solid #e8e0d4;border-radius:28px;overflow:hidden}
+.intro-photo img {object-fit:cover}
+.intro-links {margin-top:1.25rem}
+.intro-links > * {display:inline-flex;align-items:center;gap:.65rem;border-radius:2rem;padding:.75rem 1.2rem;background:#301c14;color:#fff9ef;font-size:.9rem}
+.intro-links > *:hover {background:#58372a}
+.cafe-interior section h2,.cafe-interior article h2 {font-size:clamp(2rem,3vw,3.25rem);line-height:1.1}
+.cafe-interior #cafe-gallery {scroll-margin-top:4rem;background:#eee7dc}
+@media(prefers-reduced-motion:no-preference){
+  .intro-text {animation:brew-entry .52s ease-out both}
+  .intro-photo {animation:brew-entry .65s .06s ease-out both}
+}
+@media(max-width:700px){
+  .cafe-page-intro {grid-template-columns:1fr;gap:1.25rem;margin-bottom:1.75rem}
+  .cafe-page-intro h1 {font-size:clamp(3.8rem,12vw,5.2rem)}
+  .cafe-page-intro p {margin-top:.7rem;font-size:.95rem}
+  .intro-photo {aspect-ratio:2.9;border-width:5px;border-radius:20px}
+  .cafe-interior.flex > .cafe-page-intro {width:calc(100% - 2rem);margin-top:2.5rem}
+}
