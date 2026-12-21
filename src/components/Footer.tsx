@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Clock,
   ExternalLink,
@@ -13,6 +14,20 @@ import {
 import { CAFE_INFO } from "@/data/cafe";
 
 export function Footer() {
+  if (usePathname() === "/") {
+    return (
+      <footer className="coffee-footer">
+        <div className="brew-wrap">
+          <h2>Stories Cafe</h2>
+          <div className="footer-links">
+            <div><Link href="/menu">Menu</Link><Link href="/menu?category=hot-coffee">Hot drinks</Link><Link href="/combos">Combos</Link></div>
+            <div><Link href="/visit">Find us</Link><span>{CAFE_INFO.hoursSummary}</span><span>{CAFE_INFO.shortAddress}</span></div>
+            <div><Link href="/our-story">Our story</Link><a href={`tel:+${CAFE_INFO.phoneRaw}`}>Call the café</a><a href={`mailto:${CAFE_INFO.email}`}>Email us</a></div>
+          </div>
+        </div>
+      </footer>
+    );
+  }
   return (
     <footer className="bg-stories-ink text-stories-cream border-t border-white/10 pt-14 pb-24 md:pb-10">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-10">

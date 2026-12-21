@@ -1,15 +1,21 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 export function Preloader() {
+  const isHome = usePathname() === "/";
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    if (isHome) {
+      setVisible(false);
+      return;
+    }
     if (prefersReducedMotion) {
       const quickTimer = setTimeout(() => setVisible(false), 200);
       return () => clearTimeout(quickTimer);
@@ -36,11 +42,11 @@ export function Preloader() {
       cancelAnimationFrame(rafId);
       if (closeTimer) clearTimeout(closeTimer);
     };
-  }, [prefersReducedMotion]);
+  }, [isHome, prefersReducedMotion]);
 
   return (
     <AnimatePresence>
-      {visible && (
+      {visible && !isHome && (
         <motion.div
           key="stories-preloader"
           initial={{ y: 0, opacity: 1 }}
