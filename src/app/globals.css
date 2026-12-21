@@ -111,3 +111,85 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #9e8d7e;
 }
+
+@font-face {
+  font-family: "Messy Handwritten";
+  src: url("/fonts/messy-handwritten.woff") format("woff");
+  font-display: swap;
+}
+.brew-home {
+  color: #2c180f;
+  background: radial-gradient(ellipse at 4% 2%, #dad3c9 0%, transparent 30%), radial-gradient(ellipse at 96% 8%, #e1dad1 0%, transparent 29%), radial-gradient(ellipse at 28% 95%, #d8d0c6 0%, transparent 31%), #f4f0e7;
+  background-attachment: fixed;
+  font-family: var(--font-body), sans-serif;
+  padding-bottom: clamp(4rem,8vw,8rem);
+}
+.brew-wrap, .brew-header {width:min(87%, 1450px); margin-inline:auto}
+.brew-header {position:fixed;top:1.25rem;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;pointer-events:none;color:#2c180f}
+.brew-header>* {pointer-events:auto}
+.brew-brand {font-size:1.25rem;font-weight:650;text-shadow:0 0 14px #fff9}
+.brew-header nav {position:absolute;right:0;top:calc(100% + .75rem);padding:.7rem;background:#faf6ef;border-radius:1.4rem;box-shadow:0 10px 45px #301b1526;display:grid;min-width:12rem}
+.brew-header nav>* {padding:.5rem 1rem;text-align:left;border-radius:.75rem}
+.brew-header nav>*:hover {background:#e9e2d6}
+.brew-actions,.brew-filters {display:flex;justify-content:center;align-items:center;gap:.65rem;flex-wrap:wrap}
+.brew-actions a,.brew-actions button,.brew-filters button {border-radius:4rem;padding:.95rem 1.55rem;background:#fffdf9;color:#2c180f;box-shadow:inset 0 2px 1px #ffffff80;transition:transform .2s,box-shadow .2s;font-size:1rem}
+.brew-actions .brew-dark,.brew-filters button[aria-pressed=true] {background:#2c180f;color:#fffaf4;box-shadow:inset 0 3px 1px #ffffff24,0 10px 16px -8px #301b15aa}
+.brew-actions a:hover,.brew-actions button:hover,.brew-filters button:hover {transform:translateY(-2px)}
+.brew-actions .brew-toggle {width:3.35rem;height:3.35rem;padding:0;display:grid;place-items:center}
+.brew-intro {padding-top:clamp(7rem,10vw,11rem)}
+.brew-home h1,.brew-home h2,.brew-home h3,.brew-float span {font-family:"Messy Handwritten",cursive;font-weight:400}
+.brew-intro h1 {font-size:clamp(3.3rem,14vw,15rem);text-align:center;line-height:1.05}
+.brew-lead {max-width:29rem;margin:2.8rem 0 3rem auto;text-align:right;font-size:1.1rem;line-height:1.45}
+.brew-lead .brew-actions {justify-content:flex-end;margin-top:1.65rem}
+.brew-scene,.brew-feature,.brew-contact,.brew-grid button {border-radius:2rem;background:#eee8dedb}
+.brew-scene {position:relative;aspect-ratio:1.8;border:clamp(.4rem,1vw,1rem) solid #ece6db;overflow:hidden}
+.brew-home img {object-fit:cover}
+.brew-float {position:absolute;width:18%;aspect-ratio:1;border:.5rem solid #e6dfd4c9;border-radius:1.8rem;overflow:hidden;background:#ebe4d9}
+.float-0 {left:2%;top:12%}.float-1 {right:2%;bottom:12%}
+.brew-float span {position:absolute;inset:auto .5rem .5rem;background:#f3ece0dd;border-radius:2rem;padding:.75rem .1rem}
+.mood {position:relative;display:grid;place-items:center;text-align:center;min-height:75svh;overflow:hidden;isolation:isolate}
+.mood-content {z-index:1;padding:1rem}
+.trail-photo {position:absolute;width:clamp(8rem,18vw,15rem);aspect-ratio:3/4;pointer-events:none;animation:photo-trail 1.05s both;border-radius:1.65rem;overflow:hidden}
+@keyframes photo-trail {0%{opacity:0;transform:translate(-50%,-44%) scale(.86)}15%,60%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%) scale(.92)}}
+.brew-home small,.pointer-hint {display:inline-block;border-radius:3rem;background:#ebe4da;padding:.35rem .85rem;font-size:.82rem}
+.brew-home h2 {font-size:clamp(1.85rem,3.1vw,3.4rem);line-height:1.22;margin:1.1rem 0 1.5rem}
+.brew-section {text-align:center;padding:3rem 0 5rem;scroll-margin-top:4rem}
+.brew-section p,.brew-contact p {font-size:1.06rem;line-height:1.55}
+.brew-filters {margin:2.3rem auto 1.3rem}
+.brew-filters button {background:#ebe5dc}
+.brew-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:2rem}
+.brew-grid button {text-align:left;padding:.5rem .5rem 1rem}
+.brew-grid button>div {position:relative;aspect-ratio:1;border-radius:1.5rem;overflow:hidden}
+.brew-grid img {transition:transform .45s}
+.brew-grid button:hover img {transform:scale(1.045)}
+.brew-grid h3 {margin:.9rem .6rem .25rem;font-size:1.3rem}
+.brew-grid span {margin:.6rem;font-size:.9rem}
+.brew-feature,.brew-contact {display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:1rem;padding:1rem;margin-top:2.75rem}
+.brew-feature>div:first-child {padding:clamp(.75rem,3vw,3rem);display:grid;gap:1.5rem}
+.brew-feature h3 {font-size:1.65rem}
+.brew-feature .brew-actions {justify-content:flex-start}
+.feature-photo {position:relative;min-height:18rem;border-radius:1.5rem;overflow:hidden}
+.brew-contact {align-items:center;padding:clamp(1.75rem,4vw,4rem)}
+.contact-actions {display:flex;justify-content:space-evenly;text-align:center}
+.contact-actions i {display:grid;place-items:center;background:#2c180f;color:white;border-radius:50%;width:clamp(3rem,7vw,6rem);aspect-ratio:1;margin:0 auto .5rem}
+@media(max-width:700px){
+  .brew-wrap,.brew-header {width:91%}
+  .brew-header {top:.8rem}
+  .brew-intro {padding-top:7rem}
+  .brew-lead {margin:1.7rem 0 2rem auto;font-size:1rem}
+  .brew-scene {aspect-ratio:1.15}
+  .brew-float {width:28%;border-width:.3rem;border-radius:1.1rem}
+  .brew-float span {font-size:.75rem;padding:.25rem}
+  .mood {min-height:55svh}
+  .brew-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .brew-filters {gap:.4rem}
+  .brew-filters button {padding:.6rem .85rem;font-size:.85rem}
+  .brew-feature,.brew-contact {grid-template-columns:1fr}
+}
+@media(pointer:coarse){.pointer-hint {display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .brew-intro h1 {animation:brew-entry .8s cubic-bezier(.22,1,.36,1) both}
+  .brew-lead {animation:brew-entry .75s .12s both}
+}
+@keyframes brew-entry {from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brew-actions *, .brew-grid img {transition:none}}

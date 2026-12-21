@@ -10,12 +10,12 @@ const config: Config = {
     extend: {
       colors: {
         stories: {
-          red: "#D91E2A",
-          "red-dark": "#B51520",
-          cream: "#FBF8F3",
+          red: "#853C31",
+          "red-dark": "#653027",
+          cream: "#FAF6EC",
           sand: "#F3ECE2",
           clay: "#E6DDD0",
-          ink: "#191412",
+          ink: "#32231D",
           espresso: "#261E1B",
           muted: "#5E534D",
           amber: "#DF9A38",

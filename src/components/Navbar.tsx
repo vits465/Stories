@@ -38,25 +38,24 @@ export function Navbar() {
   const ordersCount = mounted ? orders.length : 0;
   const activeTable = mounted ? tableNumber : null;
 
+  if (pathname === "/") {
+    return <header className="brew-header">
+      <Link href="/" className="brew-brand">Stories Café</Link>
+      <div className="brew-actions">
+        <Link className="brew-dark" href="/menu">Order now</Link>
+        <button className="brew-dark brew-toggle" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="brew-nav" onClick={()=>setMobileOpen(!mobileOpen)}>{mobileOpen ? <X size={18}/> : <Menu size={18}/>}</button>
+      </div>
+      {mobileOpen && <nav id="brew-nav" onKeyDown={e=>{if(e.key==="Escape"){setMobileOpen(false);document.querySelector<HTMLButtonElement>(".brew-toggle")?.focus();}}}>
+        {NAV_LINKS.map(l=><Link key={l.href} href={l.href} onClick={()=>setMobileOpen(false)}>{l.label}</Link>)}
+        <button onClick={()=>{setMobileOpen(false);setSearchOpen(true)}}>Search menu</button>
+        <button onClick={()=>{setMobileOpen(false);setBagOpen(true)}}>Order bag ({count})</button>
+        <button onClick={()=>{setMobileOpen(false);setOrdersOpen(true)}}>My orders</button>
+      </nav>}
+    </header>;
+  }
   return (
     <>
       <ScrollProgressBar />
-
-      {/* Top Announcement Bar */}
-      <div className="bg-stories-ink text-stories-cream py-2 px-4 overflow-hidden border-b border-white/10">
-        <div className="max-w-6xl mx-auto flex items-center justify-center gap-3 text-[11px] font-medium tracking-wider uppercase text-center flex-wrap">
-          <span className="inline-flex items-center gap-1.5 text-stories-amber font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-stories-amber animate-pulse" />
-            Piplod, Surat
-          </span>
-          <span className="text-white/30 hidden sm:inline">•</span>
-          <span>Pre-Order Online &amp; Pay at Counter</span>
-          <span className="text-white/30 hidden md:inline">•</span>
-          <span className="hidden md:inline text-stories-cream/85">
-            Jain Options Available (J) • After 1:01 PM Neapolitan Kitchen
-          </span>
-        </div>
-      </div>
 
       {/* Sticky Header (Opaque Cream for Zero Scroll Blur Lag) */}
       <header className="sticky top-0 z-40 bg-stories-cream/[0.98] border-b border-stories-clay/80 shadow-sm">
